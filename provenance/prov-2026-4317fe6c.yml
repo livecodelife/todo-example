@@ -1,0 +1,64 @@
+id: prov-2026-4317fe6c
+title: Todo REST API with Chi and PostgreSQL
+status: open
+created_at: "2026-05-28"
+author: calebcowen@gmail.com
+intent: 'Build a REST todo API using Chi v5 and PostgreSQL with full CRUD: create, list all, get by ID, update by ID, delete by ID. Todos are accessed by integer primary key. Go source files live in the repo root. Includes LineSpec integration tests for all five endpoints.'
+constraints:
+    - Chi v5 router, lib/pq driver (not pgx)
+    - All endpoints address todos by integer ID per REST conventions
+    - INSERT uses two-step pattern (RETURNING id then SELECT) for linespec proxy compatibility
+    - UPDATE uses Exec (no RETURNING), RowsAffected check, then SELECT
+    - LIST query uses PrepareContext + stmt.QueryContext to force Extended Query Protocol
+    - Docker multi-stage build; postgres 16-alpine with md5 auth; host port 5433
+    - Single root .linespec.yml covers both service config and provenance
+    - LineSpec tests cover all five CRUD endpoints
+affected_scope:
+    - .gitignore
+    - .linespec.yml
+    - Dockerfile
+    - db.go
+    - docker-compose.yml
+    - go.mod
+    - go.sum
+    - handler.go
+    - init.sql
+    - linespecs/create_todo.linespec
+    - linespecs/delete_todo.linespec
+    - linespecs/get_todo.linespec
+    - linespecs/list_todos.linespec
+    - linespecs/partial_update_todo.linespec
+    - linespecs/payloads/create_request.json
+    - linespecs/payloads/insert_id.yaml
+    - linespecs/payloads/partial_update_request.json
+    - linespecs/payloads/todo_response.json
+    - linespecs/payloads/todo_response_completed.json
+    - linespecs/payloads/todo_row.yaml
+    - linespecs/payloads/todo_row_completed.yaml
+    - linespecs/payloads/todos_list.yaml
+    - linespecs/payloads/todos_response.json
+    - linespecs/payloads/update_request.json
+    - linespecs/payloads/write_result.yaml
+    - linespecs/update_todo.linespec
+    - main.go
+    - model.go
+forbidden_scope: []
+type: blueprint
+supersedes: ""
+superseded_by: ""
+related: []
+sealed_at_sha: ""
+associated_specs:
+    - path: linespecs/create_todo.linespec
+      run_command: linespec test linespecs/create_todo.linespec
+    - path: linespecs/get_todo.linespec
+      run_command: linespec test linespecs/get_todo.linespec
+    - path: linespecs/list_todos.linespec
+      run_command: linespec test linespecs/list_todos.linespec
+    - path: linespecs/update_todo.linespec
+      run_command: linespec test linespecs/update_todo.linespec
+    - path: linespecs/delete_todo.linespec
+      run_command: linespec test linespecs/delete_todo.linespec
+associated_traces: []
+monitors: []
+tags: []

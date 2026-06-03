@@ -1,0 +1,18 @@
+service:
+  name: todo-example
+  service_dir: .
+  build_context: .
+  start_command: /todoexample
+  port: 8080
+  health_endpoint: /health
+database:
+  type: postgresql
+  image: postgres:16-alpine
+  port: 5432
+  container: db
+  database: todoexample
+  username: todoexample
+  password: todoexample
+  init_script: ./init.sql
+infrastructure:
+  database: true

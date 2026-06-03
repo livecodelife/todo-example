@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: todoexample
+      DB_PASSWORD: todoexample
+      DB_NAME: todoexample
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: todoexample
+      POSTGRES_PASSWORD: todoexample
+      POSTGRES_DB: todoexample
+      POSTGRES_HOST_AUTH_METHOD: md5
+      POSTGRES_INITDB_ARGS: "--auth-host=md5"
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todoexample -d todoexample"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  todoexample_data:

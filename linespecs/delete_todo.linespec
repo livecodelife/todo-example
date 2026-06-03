@@ -1,0 +1,15 @@
+TEST Delete todo by ID - returns 204
+
+VARS
+  TODO_ID: integer min=1 max=9999
+
+RECEIVE HTTP:DELETE /todos/${TODO_ID}
+
+EXPECT WRITE:POSTGRESQL
+ACCESSING_TABLES [todos]
+VERIFY_OPERATION DELETE
+VERIFY_WHERE
+  id: ${TODO_ID}
+WITH {{payloads/write_result.yaml}}
+
+RESPOND HTTP:204

@@ -1,0 +1,34 @@
+id: prov-2026-e36db3d5
+title: PUT /todos/{id} requires full body, should support partial updates
+status: open
+created_at: "2026-06-03"
+author: calebcowen@gmail.com
+intent: UpdateTodoRequest uses value types (string, bool), so omitted fields get zero values. UpdateTodo always runs SET title=$1, completed=$2 regardless of what was sent, overwriting fields the caller didn't intend to change. Fix by using pointer fields (*string, *bool) and building the SET clause dynamically from only the non-nil fields. Dynamic direct-assignment SQL preserves VERIFY_WRITTEN_VALUES compatibility with the linespec proxy.
+constraints:
+    - UpdateTodoRequest fields are pointers (*string, *bool); nil means not provided
+    - Build SET clause dynamically including only non-nil fields
+    - At least one field must be present; return 400 if body is empty
+    - Preserve direct-assignment SQL (no COALESCE) so VERIFY_WRITTEN_VALUES still works
+    - Add a linespec test that updates only completed (no title) to prove partial update
+affected_scope:
+    - handler.go
+    - linespecs/partial_update_todo.linespec
+    - linespecs/payloads/partial_update_request.json
+    - linespecs/payloads/update_request.json
+    - linespecs/update_todo.linespec
+    - model.go
+forbidden_scope: []
+type: bug
+supersedes: ""
+superseded_by: ""
+extends: prov-2026-4317fe6c
+related: []
+sealed_at_sha: ""
+associated_specs:
+    - path: linespecs/update_todo.linespec
+      run_command: linespec test linespecs/update_todo.linespec
+    - path: linespecs/partial_update_todo.linespec
+      run_command: linespec test linespecs/partial_update_todo.linespec
+associated_traces: []
+monitors: []
+tags: []

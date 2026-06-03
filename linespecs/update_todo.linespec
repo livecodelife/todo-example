@@ -1,0 +1,30 @@
+TEST Update todo by ID - returns 200 with updated todo
+
+VARS
+  TODO_ID: integer min=1 max=9999
+  TITLE: string charset=alphanumeric
+
+RECEIVE HTTP:PUT /todos/${TODO_ID}
+WITH {{payloads/update_request.json}}
+HEADERS
+  Content-Type: application/json
+
+EXPECT WRITE:POSTGRESQL
+ACCESSING_TABLES [todos]
+VERIFY_OPERATION UPDATE
+VERIFY_WHERE
+  id: ${TODO_ID}
+WITH {{payloads/write_result.yaml}}
+
+EXPECT READ:POSTGRESQL
+ACCESSING_TABLES [todos]
+VERIFY_OPERATION SELECT
+VERIFY_WHERE
+  id: ${TODO_ID}
+RETURNS {{payloads/todo_row_completed.yaml}}
+
+RESPOND HTTP:200
+WITH {{payloads/todo_response_completed.json}}
+NOISE
+  body.created_at
+  body.updated_at

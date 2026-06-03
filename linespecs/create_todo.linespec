@@ -1,0 +1,30 @@
+TEST Create todo - returns 201 with created todo
+
+VARS
+  TODO_ID: integer min=1 max=9999
+  TITLE: string charset=alphanumeric
+
+RECEIVE HTTP:POST /todos
+WITH {{payloads/create_request.json}}
+HEADERS
+  Content-Type: application/json
+
+EXPECT WRITE:POSTGRESQL
+ACCESSING_TABLES [todos]
+VERIFY_OPERATION INSERT
+VERIFY_WRITTEN_VALUES
+  title: ${TITLE}
+RETURNS {{payloads/insert_id.yaml}}
+
+EXPECT READ:POSTGRESQL
+ACCESSING_TABLES [todos]
+VERIFY_OPERATION SELECT
+VERIFY_WHERE
+  id: ${TODO_ID}
+RETURNS {{payloads/todo_row.yaml}}
+
+RESPOND HTTP:201
+WITH {{payloads/todo_response.json}}
+NOISE
+  body.created_at
+  body.updated_at

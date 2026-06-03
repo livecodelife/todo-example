@@ -1,0 +1,20 @@
+TEST Get todo by ID - returns 200 with todo
+
+VARS
+  TODO_ID: integer min=1 max=9999
+  TITLE: string charset=alphanumeric
+
+RECEIVE HTTP:GET /todos/${TODO_ID}
+
+EXPECT READ:POSTGRESQL
+ACCESSING_TABLES [todos]
+VERIFY_OPERATION SELECT
+VERIFY_WHERE
+  id: ${TODO_ID}
+RETURNS {{payloads/todo_row.yaml}}
+
+RESPOND HTTP:200
+WITH {{payloads/todo_response.json}}
+NOISE
+  body.created_at
+  body.updated_at

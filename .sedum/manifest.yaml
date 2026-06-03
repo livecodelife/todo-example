@@ -1,0 +1,152 @@
+output_dir: /Users/calebcowen/workspace/todo-example
+entries:
+  - path: go.mod
+    action: initialize_project
+    strategy: template
+    status: written
+  - path: main.go
+    action: initialize_project
+    strategy: template
+    status: written
+  - path: handlers/handlers.go
+    action: initialize_project
+    strategy: template
+    status: written
+  - path: db/db.go
+    action: initialize_project
+    strategy: template
+    status: written
+  - path: Dockerfile
+    action: docker_artifacts
+    strategy: deterministic
+    status: written
+  - path: docker-compose.yml
+    action: docker_artifacts
+    strategy: deterministic
+    status: written
+  - path: .linespec.yml
+    action: docker_artifacts
+    strategy: deterministic
+    status: written
+  - path: init.sql
+    action: docker_artifacts
+    strategy: deterministic
+    status: written
+  - path: .gitignore
+    action: create_file(.gitignore)
+    strategy: template
+    status: written
+  - path: model.go
+    action: create_file(model.go)
+    strategy: template
+    status: written
+  - path: handlers/todos.go
+    action: create_handler(todos)
+    strategy: partial
+    status: written
+  - path: 
+    action: "register_route(PUT, /todos/${TODO_ID})"
+    strategy: template
+    status: no-output
+  - path: 
+    action: "register_route(POST, /todos)"
+    strategy: template
+    status: no-output
+  - path: 
+    action: "register_route(GET, /todos/${TODO_ID})"
+    strategy: template
+    status: no-output
+  - path: 
+    action: "register_route(GET, /todos)"
+    strategy: template
+    status: no-output
+  - path: 
+    action: "register_route(DELETE, /todos/${TODO_ID})"
+    strategy: template
+    status: no-output
+  - path: todos.sql
+    action: create_migration(todos)
+    strategy: template
+    status: written
+  - path: db/todos.go
+    action: create_model(todos)
+    strategy: template
+    status: written
+  - path: go.sum
+    action: create_file(go.sum)
+    strategy: template
+    status: written
+  - path: db.go
+    action: create_file(db.go)
+    strategy: template
+    status: written
+  - path: handler.go
+    action: create_file(handler.go)
+    strategy: template
+    status: written
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/update_todo.linespec)
+    effect: project_compiles(/Users/calebcowen/workspace/todo-api/linespecs/update_todo.linespec)
+    strategy: generative
+    status: failed
+    note: "exhausted 3 retries; last build error:\nmain.go:10:2: missing go.sum entry for module providing package github.com/go-chi/chi/v5 (imported by todo-example); to add:\n\tgo get todo-example\nmain.go:11:2: missing go.sum entry for module providing package github.com/lib/pq (imported by todo-example); to add:\n\tgo get todo-example\ndb.go:1:1: expected 'package', found 'EOF'\n"
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/update_todo.linespec)
+    effect: linespec_passes(/Users/calebcowen/workspace/todo-api/linespecs/update_todo.linespec)
+    strategy: generative
+    status: skipped
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/partial_update_todo.linespec)
+    effect: project_compiles(/Users/calebcowen/workspace/todo-api/linespecs/partial_update_todo.linespec)
+    strategy: generative
+    status: failed
+    note: "exhausted 3 retries; last build error:\nmain.go:10:2: missing go.sum entry for module providing package github.com/go-chi/chi/v5 (imported by todo-example); to add:\n\tgo get todo-example\nmain.go:11:2: missing go.sum entry for module providing package github.com/lib/pq (imported by todo-example); to add:\n\tgo get todo-example\ndb.go:1:1: expected 'package', found 'EOF'\n"
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/partial_update_todo.linespec)
+    effect: linespec_passes(/Users/calebcowen/workspace/todo-api/linespecs/partial_update_todo.linespec)
+    strategy: generative
+    status: skipped
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/list_todos.linespec)
+    effect: project_compiles(/Users/calebcowen/workspace/todo-api/linespecs/list_todos.linespec)
+    strategy: generative
+    status: failed
+    note: "exhausted 3 retries; last build error:\nmain.go:10:2: missing go.sum entry for module providing package github.com/go-chi/chi/v5 (imported by todo-example); to add:\n\tgo get todo-example\nmain.go:11:2: missing go.sum entry for module providing package github.com/lib/pq (imported by todo-example); to add:\n\tgo get todo-example\ndb.go:1:1: expected 'package', found 'EOF'\n"
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/list_todos.linespec)
+    effect: linespec_passes(/Users/calebcowen/workspace/todo-api/linespecs/list_todos.linespec)
+    strategy: generative
+    status: skipped
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/get_todo.linespec)
+    effect: project_compiles(/Users/calebcowen/workspace/todo-api/linespecs/get_todo.linespec)
+    strategy: generative
+    status: failed
+    note: "exhausted 3 retries; last build error:\nmain.go:10:2: missing go.sum entry for module providing package github.com/go-chi/chi/v5 (imported by todo-example); to add:\n\tgo get todo-example\nmain.go:11:2: missing go.sum entry for module providing package github.com/lib/pq (imported by todo-example); to add:\n\tgo get todo-example\ndb.go:1:1: expected 'package', found 'EOF'\n"
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/get_todo.linespec)
+    effect: linespec_passes(/Users/calebcowen/workspace/todo-api/linespecs/get_todo.linespec)
+    strategy: generative
+    status: skipped
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/delete_todo.linespec)
+    effect: project_compiles(/Users/calebcowen/workspace/todo-api/linespecs/delete_todo.linespec)
+    strategy: generative
+    status: failed
+    note: "exhausted 3 retries; last build error:\nmain.go:10:2: missing go.sum entry for module providing package github.com/go-chi/chi/v5 (imported by todo-example); to add:\n\tgo get todo-example\nmain.go:11:2: missing go.sum entry for module providing package github.com/lib/pq (imported by todo-example); to add:\n\tgo get todo-example\ndb.go:1:1: expected 'package', found 'EOF'\n"
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/delete_todo.linespec)
+    effect: linespec_passes(/Users/calebcowen/workspace/todo-api/linespecs/delete_todo.linespec)
+    strategy: generative
+    status: skipped
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/create_todo.linespec)
+    effect: project_compiles(/Users/calebcowen/workspace/todo-api/linespecs/create_todo.linespec)
+    strategy: generative
+    status: failed
+    note: "exhausted 3 retries; last build error:\nmain.go:10:2: missing go.sum entry for module providing package github.com/go-chi/chi/v5 (imported by todo-example); to add:\n\tgo get todo-example\nmain.go:11:2: missing go.sum entry for module providing package github.com/lib/pq (imported by todo-example); to add:\n\tgo get todo-example\ndb.go:1:1: expected 'package', found 'EOF'\n"
+  - path: 
+    action: implement_behavior(/Users/calebcowen/workspace/todo-api/linespecs/create_todo.linespec)
+    effect: linespec_passes(/Users/calebcowen/workspace/todo-api/linespecs/create_todo.linespec)
+    strategy: generative
+    status: skipped

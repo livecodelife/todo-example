@@ -1,0 +1,18 @@
+TEST List todos - returns 200 with all todos
+
+VARS
+  TODO_ID: integer min=1 max=9999
+  TITLE: string charset=alphanumeric
+
+RECEIVE HTTP:GET /todos
+
+EXPECT READ:POSTGRESQL
+ACCESSING_TABLES [todos]
+VERIFY_OPERATION SELECT
+RETURNS {{payloads/todos_list.yaml}}
+
+RESPOND HTTP:200
+WITH {{payloads/todos_response.json}}
+NOISE
+  body[0].created_at
+  body[0].updated_at

@@ -1,0 +1,26 @@
+id: prov-2026-6b73a281
+title: Flat package main; remove contradictory subpackage scaffolding
+status: open
+created_at: "2026-06-03"
+author: calebcowen@gmail.com
+intent: 'The scaffolding left two contradictory layouts: empty root db.go/handler.go/model.go (the layout the blueprint specifies) alongside a broken db/ and handlers/ subpackage tree (todos addressed by title, handlers returning 501) plus a duplicate todos.sql. Consolidate onto the blueprint-mandated flat package main in the repo root and remove the out-of-scope subpackage scaffolding so the service compiles and matches the recorded design.'
+constraints:
+    - All Go source is package main in the repo root (db.go, handler.go, model.go, main.go)
+    - Remove db/, handlers/, and the duplicate todos.sql which are not in any record scope and contradict the flat layout
+    - main.go wires chi routes GET/POST /todos and GET/PUT/DELETE /todos/{id} to the matching handlers
+affected_scope:
+    - main.go
+    - db.go
+    - handler.go
+    - model.go
+forbidden_scope: []
+type: imprint
+implements: prov-2026-4317fe6c
+supersedes: ""
+superseded_by: ""
+related: []
+sealed_at_sha: ""
+associated_specs: []
+associated_traces: []
+monitors: []
+tags: []
