@@ -1,6 +1,6 @@
 id: prov-2026-4317fe6c
 title: Todo REST API with Chi and PostgreSQL
-status: open
+status: implemented
 created_at: "2026-05-28"
 author: calebcowen@gmail.com
 intent: 'Build a REST todo API using Chi v5 and PostgreSQL with full CRUD: create, list all, get by ID, update by ID, delete by ID. Todos are accessed by integer primary key. Go source files live in the repo root. Includes LineSpec integration tests for all five endpoints.'
@@ -47,7 +47,7 @@ type: blueprint
 supersedes: ""
 superseded_by: ""
 related: []
-sealed_at_sha: ""
+sealed_at_sha: f773a23e17b46b6a8a68b6dff7ae004278667937
 associated_specs:
     - path: linespecs/create_todo.linespec
       run_command: linespec test linespecs/create_todo.linespec
