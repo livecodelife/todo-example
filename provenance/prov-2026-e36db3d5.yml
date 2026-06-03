@@ -1,6 +1,6 @@
 id: prov-2026-e36db3d5
 title: PUT /todos/{id} requires full body, should support partial updates
-status: open
+status: implemented
 created_at: "2026-06-03"
 author: calebcowen@gmail.com
 intent: UpdateTodoRequest uses value types (string, bool), so omitted fields get zero values. UpdateTodo always runs SET title=$1, completed=$2 regardless of what was sent, overwriting fields the caller didn't intend to change. Fix by using pointer fields (*string, *bool) and building the SET clause dynamically from only the non-nil fields. Dynamic direct-assignment SQL preserves VERIFY_WRITTEN_VALUES compatibility with the linespec proxy.
@@ -23,7 +23,7 @@ supersedes: ""
 superseded_by: ""
 extends: prov-2026-4317fe6c
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 3f3d8e568b164a719566bd73685dfedf90f21c53
 associated_specs:
     - path: linespecs/update_todo.linespec
       run_command: linespec test linespecs/update_todo.linespec

@@ -1,6 +1,6 @@
 id: prov-2026-e5125820
 title: Scan timestamps as strings and normalize to RFC3339
-status: open
+status: implemented
 created_at: "2026-06-03"
 author: calebcowen@gmail.com
 intent: 'Mock rows returned by the linespec proxy carry timestamps as text (e.g. "2026-01-01 00:00:00+00"), and the column type reported on the wire is not guaranteed to be timestamptz. Scanning directly into time.Time risks a scan error. Carry created_at/updated_at as strings on the Todo struct, scan them as-is, and normalize to RFC3339 in the handler before responding. Response timestamps are NOISE in every spec, so correctness here is about never failing the scan, not the exact value.'
@@ -17,7 +17,7 @@ implements: prov-2026-4317fe6c
 supersedes: ""
 superseded_by: ""
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 3f3d8e568b164a719566bd73685dfedf90f21c53
 associated_specs: []
 associated_traces: []
 monitors: []

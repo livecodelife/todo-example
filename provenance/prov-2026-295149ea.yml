@@ -1,6 +1,6 @@
 id: prov-2026-295149ea
 title: Resolve DB DSN from DATABASE_URL with DB_* fallback; enable database infrastructure
-status: open
+status: implemented
 created_at: "2026-06-03"
 author: calebcowen@gmail.com
 intent: 'The linespec runner injects DATABASE_URL plus DB_HOST/DB_PORT/DB_USERNAME/DB_PASSWORD into the service container, but the original main.go read DB_USER and DB_NAME which the runner never sets, so the service could not reach the proxy. Prefer DATABASE_URL (which already carries credentials, db name, and sslmode=disable) and fall back to the individual DB_* vars for docker-compose. Also enable infrastructure.database and complete the database block in .linespec.yml so the Postgres proxy is actually started.'
@@ -16,7 +16,7 @@ implements: prov-2026-4317fe6c
 supersedes: ""
 superseded_by: ""
 related: []
-sealed_at_sha: ""
+sealed_at_sha: 3f3d8e568b164a719566bd73685dfedf90f21c53
 associated_specs: []
 associated_traces: []
 monitors: []
